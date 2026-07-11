@@ -11,14 +11,14 @@ exports.getCart = async (req, res) => {
 
 exports.addToCart = async (req, res) => {
   try {
-    const { productId, name, price, image, quantity } = req.body;
+    const { productId, name, price, image, quantity , userIds} = req.body;
 
     let cart = await Cart.findOne({ userId: req.user.id });
 
     if (!cart) {
       cart = await Cart.create({
         userId: req.user.id,
-        items: [{ productId, name, price, image, quantity }]
+        items: [{ productId, name, price, image, quantity, sellerId:userIds}]
       });
       return res.json(cart);
     }
@@ -30,7 +30,7 @@ exports.addToCart = async (req, res) => {
     if (index > -1) {
       cart.items[index].quantity += quantity;
     } else {
-      cart.items.push({ productId, name, price, image, quantity });
+      cart.items.push({ productId, name, price, image, quantity ,sellerId:userIds});
     }
 
     await cart.save();
