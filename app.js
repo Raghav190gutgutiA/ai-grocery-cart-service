@@ -8,11 +8,9 @@ const app = express();
 
 app.use(
   cors({
-    origin:
-      "http://localhost:5173",
+    origin: true,
     credentials: true,
-  })
-);
+  }));
 
 app.use(express.json());
 app.use(cookieParser());
